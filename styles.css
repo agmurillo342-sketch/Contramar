@@ -250,6 +250,8 @@ h1 em, .display-title em, .quote-inner em { color: var(--coral); font-weight: 50
 .image-unavailable{background:linear-gradient(135deg,#d9d2c4,#9eaaa4);position:relative}.image-unavailable::after{content:"CONTRAMAR · COCINA DE MAR";position:absolute;left:18px;bottom:18px;color:#173a43;font:600 9px var(--sans);letter-spacing:.15em}
 
 /* Single-screen navigation: only the landing view is visible initially. */
+/* The hero has an explicit display:grid rule, so restore hidden behavior when navigating away. */
+.hero[hidden]{display:none;}
 main>section:not(.hero){display:none}
 main>section:not(.hero).is-page-active{
  display:block;
