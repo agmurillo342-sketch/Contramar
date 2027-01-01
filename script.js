@@ -1,60 +1,18 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".main-nav");
-
-const mobileNavigation = window.matchMedia("(max-width: 820px)");
-
-function setMenuOpen(open) {
-  if (!menuButton || !navigation) return;
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  navigation.classList.toggle("is-open", mobileNavigation.matches && open);
-  navigation.inert = mobileNavigation.matches && !open;
-}
-
-// Keep desktop links interactive; collapse and disable navigation only on mobile.
+const menuButton=document.querySelector(".menu-toggle");
+const navigation=document.querySelector(".main-nav");
+const mobileNavigation=window.matchMedia("(max-width: 820px)");
+function setMenuOpen(open){if(!menuButton||!navigation)return;menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");navigation.classList.toggle("is-open",mobileNavigation.matches&&open);navigation.inert=mobileNavigation.matches&&!open}
 setMenuOpen(false);
-
-
-menuButton?.addEventListener("click", () => {
-  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-  setMenuOpen(!isOpen);
-});
-
-navigation?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
-    setMenuOpen(false);
-    menuButton.focus();
-  }
-});
-
-mobileNavigation.addEventListener?.("change", () => setMenuOpen(false));
-
-const revealItems = document.querySelectorAll(".reveal");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (reduceMotion || !("IntersectionObserver" in window)) {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-} else {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        currentObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-
-  revealItems.forEach((item) => observer.observe(item));
-}
-
-document.querySelectorAll("img").forEach((img) => {
-  img.addEventListener("error", () => {
-    const frame=img.closest(".dish-photo,.hero-visual,.intro-image,.gallery-grid,.visit-image,.manifesto-photo,.feature-image");
-    frame?.classList.add("image-unavailable");
-    img.hidden=true;
-  },{once:true});
-});
+menuButton?.addEventListener("click",()=>setMenuOpen(menuButton.getAttribute("aria-expanded")!=="true"));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&menuButton?.getAttribute("aria-expanded")==="true"){setMenuOpen(false);menuButton.focus()}});
+mobileNavigation.addEventListener?.("change",()=>setMenuOpen(false));
+const hero=document.querySelector(".hero");
+const pageGroups={historia:["historia"],carta:["carta"],filosofia:["filosofia"],momentos:["momentos","feature-section","quote-section","galeria"],visitanos:["visitanos"]};
+const allSections=[...document.querySelectorAll("main>section:not(.hero)")];
+function refreshReveals(){const items=document.querySelectorAll(".is-page-active .reveal,.hero:not([hidden]) .reveal");const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced||!("IntersectionObserver"in window)){items.forEach(item=>item.classList.add("is-visible"));return}items.forEach(item=>item.classList.remove("is-visible"));const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target)}}),{threshold:.06,rootMargin:"0px 0px -18px 0px"});items.forEach(item=>observer.observe(item))}
+function showPage(id,updateHash=true){const group=pageGroups[id];if(!group)return;const active=new Set(group);allSections.forEach(section=>{const on=active.has(section.id)||active.has(section.classList.contains("feature-section")?"feature-section":section.classList.contains("quote-section")?"quote-section":"");section.classList.toggle("is-page-active",on);section.inert=!on;section.setAttribute("aria-hidden",String(!on))});hero.hidden=true;hero.inert=true;navigation?.querySelectorAll("a").forEach(link=>{if(link.getAttribute("href")==="#"+id)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current")});setMenuOpen(false);if(updateHash&&location.hash!=="#"+id)history.pushState({pageId:id},"","#"+id);window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});refreshReveals()}
+function showHome(updateHash=true){allSections.forEach(section=>{section.classList.remove("is-page-active");section.inert=true;section.setAttribute("aria-hidden","true")});hero.hidden=false;hero.inert=false;navigation?.querySelectorAll("a").forEach(link=>link.removeAttribute("aria-current"));setMenuOpen(false);if(updateHash&&location.hash!=="#top")history.pushState({pageId:"top"},"","#top");window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});refreshReveals()}
+document.addEventListener("click",event=>{const link=event.target.closest('a[href^="#"]');if(!link)return;const id=link.getAttribute("href").slice(1);if(id==="top"||id===""){event.preventDefault();showHome();return}if(pageGroups[id]){event.preventDefault();showPage(id)}});
+window.addEventListener("popstate",()=>{const id=location.hash.slice(1);if(pageGroups[id])showPage(id,false);else showHome(false)});
+showHome(false);
+document.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{const frame=img.closest(".dish-photo,.hero-visual,.intro-image,.gallery-grid,.visit-image,.manifesto-photo,.feature-image");frame?.classList.add("image-unavailable");img.hidden=true},{once:true}));
