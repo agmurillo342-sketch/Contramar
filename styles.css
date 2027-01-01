@@ -251,8 +251,16 @@ h1 em, .display-title em, .quote-inner em { color: var(--coral); font-weight: 50
 
 /* Single-screen navigation: only the landing view is visible initially. */
 main>section:not(.hero){display:none}
-main>section:not(.hero).is-page-active{display:block;animation:section-arrive .72s cubic-bezier(.16,1,.3,1) both}
-@keyframes section-arrive{from{opacity:0;transform:translate3d(0,18px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+main>section:not(.hero).is-page-active{
+ display:block;
+ animation:section-arrive .86s cubic-bezier(.16,1,.3,1) both;
+ backface-visibility:hidden;
+}
+@keyframes section-arrive{
+ from{opacity:0;transform:translate3d(0,26px,0) scale(.985);filter:blur(8px)}
+ 55%{opacity:1;filter:blur(1px)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
 .site-header{position:sticky;top:0}
 .main-nav a[aria-current="page"]{color:var(--coral)}
 .full-menu-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin:55px 0 65px}
