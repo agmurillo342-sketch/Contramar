@@ -1,13 +1,19 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 
+const mobileNavigation = window.matchMedia("(max-width: 820px)");
+
 function setMenuOpen(open) {
   if (!menuButton || !navigation) return;
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  navigation.classList.toggle("is-open", open);
-  navigation.inert = !open;
+  navigation.classList.toggle("is-open", mobileNavigation.matches && open);
+  navigation.inert = mobileNavigation.matches && !open;
 }
+
+// Keep desktop links interactive; collapse and disable navigation only on mobile.
+setMenuOpen(false);
+
 
 menuButton?.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -25,10 +31,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const desktopQuery = window.matchMedia("(min-width: 821px)");
-desktopQuery.addEventListener?.("change", (event) => {
-  if (event.matches) setMenuOpen(false);
-});
+mobileNavigation.addEventListener?.("change", () => setMenuOpen(false));
 
 const revealItems = document.querySelectorAll(".reveal");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
