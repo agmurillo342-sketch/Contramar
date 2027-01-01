@@ -47,3 +47,11 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 
   revealItems.forEach((item) => observer.observe(item));
 }
+
+document.querySelectorAll("img").forEach((img) => {
+  img.addEventListener("error", () => {
+    const frame=img.closest(".dish-photo,.hero-visual,.intro-image,.gallery-grid,.visit-image,.manifesto-photo,.feature-image");
+    frame?.classList.add("image-unavailable");
+    img.hidden=true;
+  },{once:true});
+});
