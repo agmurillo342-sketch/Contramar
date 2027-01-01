@@ -272,3 +272,5 @@ main>section.is-page-active{display:block;animation:section-arrive .72s cubic-be
 .menu-disclaimer{max-width:800px;margin:70px 0 0;color:var(--ink-soft);font-size:10px;line-height:1.9}
 @media(max-width:680px){.full-menu-heading{display:block;margin:42px 0 45px}.full-menu-heading>p{margin:22px 0 0}.menu-category-grid{grid-template-columns:1fr;row-gap:43px}.menu-category header h3{font-size:32px}.menu-category article h4{font-size:13px}.menu-disclaimer{margin-top:48px}}
 @media(prefers-reduced-motion:reduce){main>section.is-page-active{animation:none}}
+
+.site-footer{display:none}.site-footer.is-page-active{display:block;animation:section-arrive .72s cubic-bezier(.16,1,.3,1) both}
